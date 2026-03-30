@@ -1,11 +1,13 @@
 import tensorflow as tf
 
-model = tf.keras.models.load_model("intent_model")
+# load exported model (SavedModel format)
+converter = tf.lite.TFLiteConverter.from_saved_model("intent_model_tf")
 
-converter = tf.lite.TFLiteConverter.from_keras_model(model)
-
+# convert to tflite
 tflite_model = converter.convert()
 
-open("intent_model.tflite","wb").write(tflite_model)
+# save file
+with open("intent_model.tflite", "wb") as f:
+    f.write(tflite_model)
 
-print("TFLite model exported")
+print("TFLite model created successfully")
